@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December 8, 1941 — Newspaper Front Page Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1008;
+    --paper: #f5ead6;
+    --paper-dark: #e8d9bc;
+    --accent: #8b1a1a;
+    --rule: #2a1a08;
+    --light-rule: #c8b89a;
+    --placeholder: #b0956a;
+  }
+
+  body {
+    background: #3a2e1e;
+    font-family: 'IM Fell English', serif;
+    color: var(--ink);
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  /* Instruction bar */
+  .instructions {
+    background: #2a1a08;
+    color: #f5ead6;
+    text-align: center;
+    padding: 10px 20px;
+    font-family: 'Special Elite', cursive;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+    border: 1px solid #8b7355;
+    max-width: 900px;
+    margin: 0 auto 16px;
+  }
+  .instructions span { color: #d4a847; font-weight: bold; }
+
+  /* Newspaper wrapper */
+  .newspaper {
+    background: var(--paper);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: 4px 4px 0 #1a0e04, 8px 8px 20px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Aged paper texture overlay */
+  .newspaper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(160,120,60,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(100,70,30,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .newspaper > * { position: relative; z-index: 1; }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 4px double var(--rule);
+    padding: 12px 24px 8px;
+    text-align: center;
+  }
+
+  .dateline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4a3520;
+    margin-bottom: 6px;
+  }
+
+  .dateline-field {
+    border-bottom: 1px solid var(--rule);
+    min-width: 120px;
+    display: inline-block;
+    text-align: center;
+    padding: 0 4px;
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    letter-spacing: 0.04em;
+  }
+  .dateline-field:focus { background: rgba(139,26,26,0.06); }
+  .dateline-field::placeholder { color: var(--placeholder); opacity: 0.7; font-style: italic; }
+
+  .paper-name {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin: 4px 0;
+  }
+  .paper-name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--light-rule);
+    width: 100%;
+    text-align: center;
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--ink);
+    outline: none;
+    padding: 0;
+    margin: 4px 0;
+  }
+  .paper-name-input:focus { border-bottom-color: var(--accent); background: rgba(139,26,26,0.04); }
+  .paper-name-input::placeholder { color: #c4a87a; opacity: 0.6; }
+
+  .masthead-rule { border: none; border-top: 1px solid var(--rule); margin: 4px 0; }
+  .masthead-thick { border: none; border-top: 3px solid var(--rule); margin: 2px 0; }
+
+  .edition-bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a3e25;
+    padding: 3px 0;
+  }
+
+  /* ── ABOVE-FOLD STRIPE ── */
+  .above-fold {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-rule::before, .section-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .section-rule span {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #4a3520;
+  }
+
+  /* ── HEADLINE AREA ── */
+  .headline-section { padding: 10px 20px 4px; border-bottom: 2px solid var(--rule); }
+
+  .main-headline {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--light-rule);
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.05;
+    text-align: center;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    outline: none;
+    padding: 4px 0;
+    margin-bottom: 6px;
+  }
+  .main-headline:focus { border-bottom-color: var(--accent); background: rgba(139,26,26,0.04); }
+  .main-headline::placeholder { color: #b8956a; opacity: 0.6; }
+
+  .sub-headline {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--light-rule);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    text-align: center;
+    color: #3a2a18;
+    outline: none;
+    padding: 3px 0;
+    margin-bottom: 4px;
+  }
+  .sub-headline:focus { border-bottom-color: var(--accent); background: rgba(139,26,26,0.04); }
+  .sub-headline::placeholder { color: #b8956a; opacity: 0.6; }
+
+  .byline {
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #5a3e25;
+    text-align: center;
+    padding: 4px 0;
+  }
+  .byline input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--light-rule);
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    outline: none;
+    width: 200px;
+    text-align: center;
+  }
+  .byline input:focus { border-bottom-color: var(--accent); }
+  .byline input::placeholder { color: var(--placeholder); opacity: 0.7; }
+
+  /* ── MAIN CONTENT COLUMNS ── */
+  .content-area {
+    display: grid;
+    grid-template-columns: 1fr 3px 1.8fr 3px 1fr;
+    gap: 0;
+    padding: 0;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .col-divider {
+    background: linear-gradient(to bottom, var(--rule) 0%, var(--light-rule) 50%, var(--rule) 100%);
+    margin: 12px 0;
+  }
+
+  .col { padding: 12px 16px; }
+  .col-left { border: none; }
+  .col-center { border: none; }
+  .col-right { border: none; }
+
+  /* ── COLUMN LABELS ── */
+  .col-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7a5535;
+    border-bottom: 1px solid var(--light-rule);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  /* ── ARTICLE BODY TEXTAREA ── */
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--light-rule);
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    resize: none;
+    outline: none;
+    padding: 4px 0;
+    overflow: hidden;
+  }
+  textarea:focus { border-bottom-color: var(--accent); background: rgba(139,26,26,0.03); }
+  textarea::placeholder { color: var(--placeholder); opacity: 0.65; font-style: italic; }
+
+  /* ── ILLUSTRATION BOX ── */
+  .illustration-box {
+    border: 1px solid var(--rule);
+    background: rgba(200,180,140,0.2);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    padding: 10px;
+    position: relative;
+    cursor: pointer;
+  }
+  .illustration-box:hover { background: rgba(200,180,140,0.35); }
+
+  .illustration-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a6a45;
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .illustration-prompt {
+    font-family: 'IM Fell English', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--placeholder);
+    text-align: center;
+    padding: 30px 10px;
+  }
+  .illustration-box img {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+  }
+  #img-upload { display: none; }
+
+  .caption-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--light-rule);
+    font-family: 'IM Fell English', serif;
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+    color: #5a3e25;
+    outline: none;
+    padding: 4px 0 2px;
+    margin-top: 4px;
+  }
+  .caption-input:focus { border-top-color: var(--accent); }
+  .caption-input::placeholder { color: var(--placeholder); opacity: 0.7; }
+
+  /* ── PERSPECTIVE TAG ── */
+  .perspective-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+    justify-content: center;
+  }
+  .persp-btn {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: #4a3520;
+    padding: 3px 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .persp-btn:hover, .persp-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .persp-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a5535;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  /* ── MINI HEADLINE inside col ── */
+  .col-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    width: 100%;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    outline: none;
+    text-transform: uppercase;
+  }
+  .col-headline:focus { border-bottom-color: var(--accent); background: rgba(139,26,26,0.04); }
+  .col-headline::placeholder { color: #b8956a; opacity: 0.6; }
+
+  /* ── BOTTOM ROW ── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 3px 1fr;
+    border-top: 2px solid var(--rule);
+  }
+  .bottom-col { padding: 10px 16px; }
+
+  /* ── REFLECTION ── */
+  .reflection-area { padding: 10px 20px 14px; border-top: 2px solid var(--rule); background: rgba(100,70,30,0.05); }
+  .reflection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--light-rule);
+    padding-bottom: 6px;
+  }
+  .reflection-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .reflection-q {
+    font-family: 'IM Fell English', serif;
+    font-size: 11.5px;
+    color: #3a2a18;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  /* ── FOOTER ── */
+  .newspaper-footer {
+    background: var(--ink);
+    color: var(--paper-dark);
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 20px;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .footer-field {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #8b7355;
+    color: var(--paper-dark);
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    outline: none;
+    width: 130px;
+    text-align: center;
+  }
+  .footer-field::placeholder { color: #8b7355; opacity: 0.8; }
+  .footer-field:focus { border-bottom-color: #d4a847; }
+
+  /* Auto-resize textarea helper */
+  textarea { min-height: 60px; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .instructions { display: none; }
+    .newspaper { box-shadow: none; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="instructions">
+  <span>📰 NEWSPAPER ACTIVITY</span> — Click any field to type. Upload or draw your illustration.
+  <span style="float:right; cursor:pointer; opacity:0.7" onclick="window.print()">🖨 Print</span>
+</div>
+
+<div class="newspaper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="dateline-row">
+      <span>City: <input class="dateline-field" style="width:140px" placeholder="Your City, State" /></span>
+      <span>Vol. <input class="dateline-field" style="width:40px" placeholder="I" /> &nbsp; No. <input class="dateline-field" style="width:40px" placeholder="1" /></span>
+      <span>Price: <input class="dateline-field" style="width:60px" placeholder="Two Cents" /></span>
+    </div>
+
+    <hr class="masthead-thick">
+    <input class="paper-name-input" placeholder="The Daily Tribune" maxlength="30" />
+    <hr class="masthead-rule">
+    <hr class="masthead-thick">
+
+    <div class="edition-bar">
+      <span>Established 1898</span>
+      <span>Monday, December 8, 1941</span>
+      <span>Final Edition</span>
+    </div>
+  </div>
+
+  <!-- ABOVE FOLD -->
+  <div class="above-fold">⬧ Extra! Extra! ⬧ Read All About It ⬧ Extra! Extra! ⬧</div>
+
+  <!-- HEADLINE -->
+  <div class="headline-section">
+    <input class="main-headline" placeholder="JAPAN ATTACKS PEARL HARBOR" maxlength="60" />
+    <input class="sub-headline" placeholder="Write your sub-headline here — add key details about what happened" maxlength="100"/>
+    <div class="byline">By <input placeholder="Your Name" maxlength="40" /></div>
+  </div>
+
+  <div class="section-rule"><span>Today's Front Page Coverage</span></div>
+
+  <!-- THREE-COLUMN CONTENT -->
+  <div class="content-area">
+
+    <!-- LEFT COLUMN: 5 W's -->
+    <div class="col col-left">
+      <div class="col-label">The Five W's</div>
+
+      <div style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#7a5535; margin-bottom:3px;">WHO was involved?</div>
+      <textarea rows="2" placeholder="Who were the key people and nations involved?" oninput="autoResize(this)"></textarea>
+
+      <div style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#7a5535; margin: 8px 0 3px;">WHAT happened?</div>
+      <textarea rows="2" placeholder="Describe the attack in your own words." oninput="autoResize(this)"></textarea>
+
+      <div style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#7a5535; margin: 8px 0 3px;">WHEN did it occur?</div>
+      <textarea rows="1" placeholder="Date and time of the attack." oninput="autoResize(this)"></textarea>
+
+      <div style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#7a5535; margin: 8px 0 3px;">WHERE did it happen?</div>
+      <textarea rows="1" placeholder="Location(s) of the attack." oninput="autoResize(this)"></textarea>
+
+      <div style="font-family:'Special Elite',cursive; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#7a5535; margin: 8px 0 3px;">WHY is it significant?</div>
+      <textarea rows="3" placeholder="Why does this matter to America and the world?" oninput="autoResize(this)"></textarea>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <!-- CENTER COLUMN: Main article -->
+    <div class="col col-center">
+      <div class="col-label">Lead Article</div>
+      <textarea rows="10" style="font-size:14px; line-height:1.65;" placeholder="Write your opening news paragraph here. It should answer all five W's in 3–5 sentences. Remember: write from your chosen perspective, and keep your language formal and factual — you are a reporter informing the public." oninput="autoResize(this)"></textarea>
+
+      <!-- Illustration -->
+      <div class="illustration-box" onclick="document.getElementById('img-upload').click()" title="Click to upload an image">
+        <span class="illustration-label">Illustration / Photograph</span>
+        <div class="illustration-prompt" id="illus-prompt">[ Click to upload an image or photograph ]<br><br><span style="font-size:10px; letter-spacing:0.08em; text-transform:uppercase; font-style:normal;">Artists may also draw and scan their work</span></div>
+        <img id="illus-img" style="display:none;" alt="Illustration" />
+        <input type="file" id="img-upload" accept="image/*" onchange="loadImage(event)" />
+      </div>
+      <input class="caption-input" placeholder="Caption: Describe your image here..." maxlength="120" />
+    </div>
+
+    <div class="col-divider"></div>
+
+    <!-- RIGHT COLUMN: Editorial -->
+    <div class="col col-right">
+      <div class="col-label">Editorial</div>
+      <input class="col-headline" placeholder="Our Nation Must Act" maxlength="40" />
+      <textarea rows="10" placeholder="Write your editorial opinion here. This is NOT just reporting — it is your newspaper's position. Argue for what the United States should do next. Use strong, persuasive language. (3–5 sentences)" oninput="autoResize(this)"></textarea>
+
+      <div style="border-top: 2px solid var(--rule); margin-top: 10px; padding-top: 8px;">
+        <div class="col-label" style="margin-bottom:6px;">Additional Notes</div>
+        <textarea rows="5" placeholder="Any other details, quotes, or information you want to include on your front page..." oninput="autoResize(this)"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION SECTION -->
+  <div class="reflection-area">
+    <div class="reflection-title">✦ Reporter's Reflection ✦</div>
+    <div class="reflection-grid">
+      <div>
+        <div class="reflection-q">1. A reporter's job is to be unbiased, but is that truly possible during a moment like this? Explain your thinking.</div>
+        <textarea rows="4" placeholder="Consider how emotion, patriotism, and the chaos of the moment might affect what a reporter chooses to write..." oninput="autoResize(this)"></textarea>
+      </div>
+      <div>
+        <div class="reflection-q">2. Newspapers were very important for informing society in 1941. How have newspapers and news outlets changed in today's time?</div>
+        <textarea rows="4" placeholder="Think about how people get their news today compared to 1941 — speed, format, social media, bias, etc." oninput="autoResize(this)"></textarea>
+      </div>
+      <div>
+        <div class="reflection-q">3. What emotion do you think most Americans felt on December 8th? Use evidence.</div>
+        <textarea rows="4" placeholder="Support your answer with at least one detail from what you know about the attack..." oninput="autoResize(this)"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="newspaper-footer">
+    <span>Name: <input class="footer-field" placeholder="Your Full Name" /></span>
+    <span>Period: <input class="footer-field" style="width:60px" placeholder="—" /></span>
+    <span>Date: <input class="footer-field" placeholder="Today's Date" /></span>
+  </div>
+
+</div><!-- end .newspaper -->
+
+<script>
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  function selectPerspective(btn, name) {
+    document.querySelectorAll('.persp-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function loadImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById('illus-img');
+      const prompt = document.getElementById('illus-prompt');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      prompt.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Auto-resize all textareas on load
+  document.querySelectorAll('textarea').forEach(ta => {
+    autoResize(ta);
+    ta.addEventListener('input', () => autoResize(ta));
+  });
+</script>
+</body>
+</html>
